@@ -44,6 +44,11 @@ class FlowFaceView extends WatchUi.WatchFace {
             ]
         );
         var date_view = View.findDrawableById("DateLabel") as Text;
+        if (Gregorian.info(Time.now(), Time.FORMAT_SHORT).day_of_week == 1) {
+            date_view.setColor(Graphics.COLOR_RED);
+        } else {
+            date_view.setColor(Graphics.COLOR_WHITE);
+        }
         date_view.setText(dateString);
 
         // Call the parent onUpdate function to redraw the layout
@@ -61,8 +66,8 @@ class FlowFaceView extends WatchUi.WatchFace {
             angle = 360;
         }
         dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_BLACK);
-        dc.setPenWidth(4);
-        dc.drawArc(center[0], center[1], dc.getWidth()/2 - 2, Graphics.ARC_CLOCKWISE, angle + 30, angle);
+        dc.setPenWidth(3);
+        dc.drawArc(center[0], center[1], dc.getWidth()/2, Graphics.ARC_CLOCKWISE, angle + 30, angle);
 
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
         dc.setPenWidth(2);
