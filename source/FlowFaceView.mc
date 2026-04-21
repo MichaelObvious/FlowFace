@@ -10,7 +10,7 @@ class FlowFaceView extends WatchUi.WatchFace {
 
     function initialize() {
         WatchFace.initialize();
-        self.minutesOffset = (Gregorian.info(Time.now(), Time.FORMAT_SHORT).day * 1247771) % 3 + 1;
+        self.minutesOffset = 0;//(Gregorian.info(Time.now(), Time.FORMAT_SHORT).day * 1247771) % 3 + 1;
     }
 
     // Load your resources here
@@ -115,18 +115,21 @@ class FlowFaceView extends WatchUi.WatchFace {
                       [width / 2, tailLength],
                       [0, tailLength]
                       ];
-        var result = new Array<[Numeric, Numeric]>[coords.size()];
+        var result = new Array<[Numeric, Numeric]>[4];
         var cos = Math.cos(angle);
         var sin = Math.sin(angle);
 
         // Transform the coordinates
+        var j = 0;
         for (var i = 0; i < coords.size(); i++) {
             var x = (coords[i][0] * cos) - (coords[i][1] * sin) + 0.5;
             var y = (coords[i][0] * sin) + (coords[i][1] * cos) + 0.5;
 
-            result[i] = [centerPoint[0] + x, centerPoint[1] + y];
             if (i == 2 || i == 5) {
                 dc.fillCircle(centerPoint[0] + x, centerPoint[1] + y, width/2);
+            } else {
+                result[j] = [centerPoint[0] + x, centerPoint[1] + y];
+                j++;
             }
         }
 
