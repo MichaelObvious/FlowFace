@@ -49,11 +49,23 @@ class FlowFaceView extends WatchUi.WatchFace {
         // Call the parent onUpdate function to redraw the layout
         View.onUpdate(dc);
 
-        // Tacks
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
-        dc.setPenWidth(2);
         var center_x = dc.getWidth()/2;
         var center_y = dc.getHeight()/2;
+        var center = [center_x, center_y];
+        var hour_wfrac = hour + minute / 60.0;
+        var h_angle = hour_wfrac * 2 * Math.PI / 12;
+        var m_angle = minute * 2 * Math.PI / 60;
+
+        var angle = -(m_angle/Math.PI) * 180 + 90;
+        if (angle == 0) {
+            angle = 360;
+        }
+        dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_BLACK);
+        dc.setPenWidth(4);
+        dc.drawArc(center[0], center[1], dc.getWidth()/2 - 2, Graphics.ARC_CLOCKWISE, angle + 30, angle);
+
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
+        dc.setPenWidth(2);
         var radius_x = dc.getWidth()/2;
         var radius_y = dc.getHeight()/2;
         for (var h = 0; h < 12; h++) {
@@ -73,19 +85,14 @@ class FlowFaceView extends WatchUi.WatchFace {
 
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
         dc.setPenWidth(8);
-        var center = [center_x, center_y];
-        var hour_wfrac = hour + minute / 60.0;
-        var h_angle = hour_wfrac * 2 * Math.PI / 12;
         drawHandCoordinates(dc, center, h_angle, (0.67*radius_x).toNumber(), 0, 8);
 
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
-        var m_angle = minute * 2 * Math.PI / 60;
         drawHandCoordinates(dc, center, m_angle, (0.95*radius_x).toNumber(), 0, 8);
-        
 
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.fillCircle(center_x, center_y, 9);
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
+        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_BLACK);
         dc.fillCircle(center_x, center_y, 8);
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.fillCircle(center_x, center_y, 5);
