@@ -10,7 +10,7 @@ class FlowFaceView extends WatchUi.WatchFace {
 
     function initialize() {
         WatchFace.initialize();
-        self.minutesOffset = 0;//(Gregorian.info(Time.now(), Time.FORMAT_SHORT).day * 1247771) % 3 + 1;
+        self.minutesOffset = (Gregorian.info(Time.now(), Time.FORMAT_SHORT).day * 1247771 + Gregorian.info(Time.now(), Time.FORMAT_SHORT).month*563) % 3 + 1;
     }
 
     // Load your resources here
@@ -29,7 +29,7 @@ class FlowFaceView extends WatchUi.WatchFace {
         // Get and show the current time
         var clockTime = System.getClockTime();
         var hour = clockTime.hour;
-        var minute = (Math.floor((clockTime.min + minutesOffset) / 5 + 1) * 5) % 60;
+        var minute = (Math.floor((clockTime.min + minutesOffset) / 5 + 1) * 5);
         // var timeString = Lang.format("$1$:$2$", [hour.format("%02d"), minute.format("%02d")]);
         // var time_view = View.findDrawableById("TimeLabel") as Text;
         // time_view.setText(timeString);
